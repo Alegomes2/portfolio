@@ -1,0 +1,380 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0f0f0f;
+  font-family: "Courier New", monospace;
+}
+
+.grid-bg {
+  position: absolute;
+  inset: 0;
+
+  z-index: -2;
+
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(40px);
+  }
+
+}
+
+.grid-glow {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+
+  z-index: -2;
+
+  background: radial-gradient(
+    circle,
+    rgba(0, 245, 255, 0.15),
+    transparent 70%
+  );
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.spotlight {
+
+  position: fixed;
+
+  width: 500px;
+  height: 500px;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle,
+    rgba(0,245,255,0.15),
+    transparent 60%
+  );
+
+  transform: translate(-50%, -50%);
+
+  z-index: -5;
+}
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-track {
+
+  display: flex;
+
+  width: max-content;
+
+  animation: scrollTech 20s linear infinite;
+}
+
+@keyframes scrollTech {
+
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.section-title {
+
+  font-size: 2.5rem;
+  font-weight: 700;
+
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #3b82f6
+  );
+
+  -webkit-background-clip: text;
+  color: transparent;
+
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: #22c55e;
+  margin-left: 4px;
+
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+  0% { opacity: 1; }
+
+  50% { opacity: 0; }
+
+  100% { opacity: 1; }
+
+}
+
+/* LIGHT SCAN EFFECT */
+
+.light-scan {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -5;
+  overflow: hidden;
+}
+
+.light-scan::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 40%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0,255,255,0.15),
+    rgba(0,255,255,0.35),
+    rgba(0,255,255,0.15),
+    transparent
+  );
+
+  filter: blur(80px);
+
+  animation: scanMove 8s linear infinite;
+
+}
+
+@keyframes scanMove {
+
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(220%);
+  }
+
+}
+
+/* CYBER GRID BACKGROUND */
+
+.cyber-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  perspective: 1000px;
+  overflow: hidden;
+  background: #0f0f0f;
+}
+
+/* GRID */
+
+.cyber-grid::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 300%;
+  height: 300%;
+
+  left: -100%;
+  bottom: -120%;
+
+  background-image:
+    linear-gradient(rgba(0,255,255,0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.2) 1px, transparent 1px);
+
+  background-size: 60px 60px;
+
+  transform: rotateX(65deg);
+
+  animation: gridMove 12s linear infinite;
+
+}
+
+/* HORIZON GLOW */
+
+.cyber-grid::after {
+
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 50%;
+
+  width: 900px;
+  height: 400px;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0,255,255,0.35),
+    rgba(0,255,255,0.15),
+    transparent 70%
+  );
+
+  filter: blur(80px);
+
+}
+
+/* MOVIMENTO DO GRID */
+
+@keyframes gridMove {
+
+  0% {
+    transform: rotateX(65deg) translateY(0);
+  }
+
+  100% {
+    transform: rotateX(65deg) translateY(60px);
+  }
+
+}
+
+/* SCAN LINE */
+
+.cyber-scan {
+
+  position: fixed;
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: -10;
+
+}
+
+.cyber-scan::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 40%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0,255,255,0.15),
+    rgba(0,255,255,0.35),
+    rgba(0,255,255,0.15),
+    transparent
+  );
+
+  filter: blur(80px);
+
+  animation: cyberScan 10s linear infinite;
+
+}
+
+@keyframes cyberScan {
+
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(220%);
+  }
+
+}
+
+/* TECH FLOATING ICONS */
+
+.floating-tech {
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: -5;
+
+}
+
+.tech-icon {
+
+  position: absolute;
+
+  font-size: 28px;
+
+  opacity: 0.6;
+
+  animation: floatGrid 18s linear infinite;
+
+}
+
+/* posições iniciais */
+
+.react { top: 20%; left: -50px; color: #61dafb; }
+
+.node { top: 40%; left: -80px; color: #68a063; animation-delay: 3s; }
+
+.docker { top: 60%; left: -60px; color: #2496ed; animation-delay: 6s; }
+
+.js { top: 30%; left: -90px; color: #f7df1e; animation-delay: 9s; }
+
+.ts { top: 70%; left: -70px; color: #3178c6; animation-delay: 12s; }
+
+.pg { top: 50%; left: -100px; color: #336791; animation-delay: 15s; }
+
+/* movimento pelo grid */
+
+@keyframes floatGrid {
+
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(120vw);
+  }
+
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
